@@ -1,0 +1,25 @@
+### list developers
+GET http://localhost:3000/developers
+### get developer by id
+GET http://localhost:3000/developers/1
+
+### create developer
+POST http://localhost:3000/developers
+Content-Type: application/json
+
+{
+  "name": "User",
+  "email": "user@example.com",
+  "dateOfBirth": "1990-01-01"
+}
+### udate developer
+PATCH http://localhost:3000/developers/1
+
+Content-Type: application/json
+
+{
+  "email": "userNewEmail@example.com",
+}
+
+### delete developer
+DELETE http://localhost:3000/developers/1
