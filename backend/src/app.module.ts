@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DevelopersModule } from './developers/developers.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -14,7 +15,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     }),
 
 
-    DevelopersModule
+    DevelopersModule,
+
+
+    AuthModule
   ],
   controllers: [AppController],
   providers: [AppService],
