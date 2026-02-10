@@ -1,18 +1,24 @@
 import { Injectable, BadRequestException, UnauthorizedException } from '@nestjs/common';
 import { randomBytes, scrypt as _scrypt } from 'crypto';
+import { access } from 'fs';
 import { promisify } from 'util';
+import { JwtService } from '@nestjs/jwt';
 
 const scrypt = promisify(_scrypt);
 
 interface User {
     email: string;
     password: string;
+    userId?: number;
 }
 
 const users: User[] = [];
 
 @Injectable()
 export class AuthService {
+
+    constructor(private jwtService: JwtService) {}
+
     async signUp(email: string, password: string) {
         const existingUser = users.find(user => user.email === email);
         if (existingUser) {
@@ -47,8 +53,11 @@ export class AuthService {
             return new UnauthorizedException('Invalid credentials');
         } 
 
-        console.log('User signed in successfully', user);
-        const { password: _, ...rest } = user;
-        return rest;
+        // console.log('User signed in successfully', user);
+        // const { password: _, ...rest } = user;
+        // return rest;
+
+        const payload = { username: user.email, sub: user.userId };
+        return {accessToken: this.jwtService.sign(payload)};
     }
 }

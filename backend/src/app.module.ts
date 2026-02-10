@@ -4,6 +4,8 @@ import { AppService } from './app.service';
 import { DevelopersModule } from './developers/developers.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
+import { FeatureModule } from './feature/feature.module';
 
 @Module({
   imports: [
@@ -13,12 +15,10 @@ import { AuthModule } from './auth/auth.module';
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: true, //remover em producao
     }),
-
-
+    ConfigModule.forRoot({ isGlobal: true }),
     DevelopersModule,
-
-
-    AuthModule
+    AuthModule,
+    FeatureModule
   ],
   controllers: [AppController],
   providers: [AppService],

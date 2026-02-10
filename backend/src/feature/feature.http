@@ -1,0 +1,6 @@
+### public
+GET http://localhost:3000/feature/public
+
+### private
+GET http://localhost:3000/feature/private
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzA3NDY5OTIsImV4cCI6MTc3MDc0NzI5Mn0.BTsWB09JfPiLhmea3bf4r3C2YZYMnY2V2qg66Obf9ao
